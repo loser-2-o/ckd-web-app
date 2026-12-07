@@ -1,0 +1,9 @@
+streamlit
+catboost
+numpy
+pandas
+matplotlib
+# only needed to re-run train_model.py:
+scikit-learn
+imbalanced-learn
+scipy
