@@ -1,7 +1,8 @@
 import json, numpy as np, pandas as pd
+from pathlib import Path
 from catboost import CatBoostClassifier, Pool
 
-ART = 'model_artifacts'
+ART = Path(__file__).resolve().parent / 'model_artifacts'
 
 # display name, unit, step (Table I of the paper / UCI attribute information)
 FEATURE_INFO = {
@@ -16,8 +17,10 @@ FEATURE_INFO = {
 }
 
 def load():
-    model = CatBoostClassifier(); model.load_model(f'{ART}/catboost_ckd.cbm')
-    meta = json.load(open(f'{ART}/meta.json'))
+    model = CatBoostClassifier()
+    model.load_model(str(ART / 'catboost_ckd.cbm'))
+    with open(ART / 'meta.json') as f:
+        meta = json.load(f)
     return model, meta
 
 def prepare(inputs, meta):
